@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Smart Loan</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
+.card{background:white;padding:15px;border-radius:12px;margin-bottom:15px}
+.approve{background:#0b6e4f;color:white;border:none;padding:10px 15px;border-radius:8px}
+.decline{background:#d32f2f;color:white;border:none;padding:10px 15px;border-radius:8px}
+button{margin-right:5px}
+</style>
+</head>
+<body>
+<h2 style="color:#0b6e4f">Admin Panel - Applications</h2>
+{% if applications %}
+{% for a in applications %}
+<div class="card">
+<p><b>{{ a.full_name }}</b> - {{ a.status }}</p>
+<p>📞 {{ a.phone }}</p>
+<p>💰 Amount: P{{ a.amount }} | Income: P{{ a.income }}</p>
+<p>Purpose: {{ a.purpose }}</p>
+<p><small>{{ a.created_at }}</small></p>
+<form method="POST" action="/admin/approve/{{ a.id }}" style="display:inline">
+<button class="approve" type="submit">Approve</button>
+</form>
+<form method="POST" action="/admin/decline/{{ a.id }}" style="display:inline">
+<button class="decline" type="submit">Decline</button>
+</form>
+</div>
+{% endfor %}
+{% else %}
+<p>No applications yet.</p>
+{% endif %}
+<p><a href="/">← Home</a></p>
+</body>
+</html>
