@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply - Smart Loan</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0;padding:20px}
+.card{background:white;padding:20px;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+button{width:100%;background:#0b6e4f;color:white;padding:15px;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+a{color:#0b6e4f}
+</style>
+</head>
+<body>
+<div class="card">
+<h2 style="color:#0b6e4f">Loan Application</h2>
+<form method="POST">
+<label>Full Name</label>
+<input name="full_name" required placeholder="e.g. John Doe">
+<label>Phone / WhatsApp Number</label>
+<input name="phone" required placeholder="e.g. 0712345678">
+<label>Loan Amount (P)</label>
+<input name="amount" type="number" required placeholder="e.g. 5000">
+<label>Monthly Income (P)</label>
+<input name="income" type="number" required placeholder="e.g. 10000">
+<label>Purpose of Loan</label>
+<select name="purpose">
+<option>Business</option>
+<option>School Fees</option>
+<option>Emergency</option>
+<option>Rent</option>
+<option>Other</option>
+</select>
+<button type="submit">SUBMIT APPLICATION →</button>
+</form>
+<p><a href="/">← Back Home</a></p>
+</div>
+</body>
+</html>
